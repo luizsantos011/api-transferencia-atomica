@@ -5,7 +5,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -15,6 +17,8 @@ import java.util.UUID;
 @Table(name = "tb_transferencia")
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 public class Transferencia {
     @Id
     private UUID id;
@@ -23,5 +27,9 @@ public class Transferencia {
     private BigDecimal valor;
     private OffsetDateTime dataHora;
 
-
+    @PrePersist
+    public void prePersist() {
+        if (id == null) this.id = UUID.randomUUID();
+        if (dataHora == null) this.dataHora = OffsetDateTime.now();
+    }
 }
