@@ -27,6 +27,12 @@ public class Transferencia {
     private BigDecimal valor;
     private OffsetDateTime dataHora;
 
+    public Transferencia(Long contaOrigemId, Long contaDestinoId, BigDecimal valor) {
+        this.contaOrigemId = contaOrigemId;
+        this.contaDestinoId = contaDestinoId;
+        this.valor = valor;
+    }
+
     @PrePersist
     public void prePersist() {
         if (id == null) this.id = UUID.randomUUID();
